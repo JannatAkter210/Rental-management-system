@@ -52,12 +52,15 @@ const PropertyDetails = () => {
     setBookingLoading(true);
     try {
       await axiosInstance.post("/bookings", {
+        listing: property._id,
         listingId: property._id,
         propertyTitle: property.title,
         location: property.location,
-        visitDate,
+        moveInDate: visitDate,
+        visitDate: visitDate,
+        phone: tenantPhone,
+        tenantPhone: tenantPhone,
         tenantName: user.fullName || user.name,
-        tenantPhone,
         message,
       });
       alert("Visit request sent! You can track its status in your Dashboard.");
